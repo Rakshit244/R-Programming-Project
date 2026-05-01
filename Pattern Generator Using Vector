@@ -1,0 +1,57 @@
+n <- as.integer(readline("Enter number of rows: "))
+
+if (is.na(n) || n <= 0) {
+  cat("Invalid or no input detected. 
+  Using default value n = 5\n")
+  n <- 5
+}
+
+cat("=== Pattern Generator Using Vectors ===\n\n")
+
+# 1. Increasing Pattern
+cat("1. Increasing Pattern:\n")
+pattern1 <- sapply(1:n, function(x) paste(rep(x, x), collapse = " "))
+cat(pattern1, sep = "\n")
+cat("\n\n")
+
+# 2. Pyramid Pattern
+cat("2. Pyramid Pattern:\n")
+pattern2 <- sapply(1:n, function(x) {
+  spaces <- paste(rep(" ", n - x), collapse = "")
+  stars  <- paste(rep("*", 2*x - 1), collapse = "")
+  paste0(spaces, stars)
+})
+cat(pattern2, sep = "\n")
+cat("\n\n")
+
+# 3. Number Triangle
+cat("3. Number Triangle:\n")
+pattern3 <- sapply(1:n, function(x) paste(1:x, collapse = " "))
+cat(pattern3, sep = "\n")
+cat("\n\n")
+
+# 4. Reverse Star Pattern
+cat("4. Reverse Pattern:\n")
+pattern4 <- sapply(n:1, function(x) paste(rep("*", x), collapse = " "))
+cat(pattern4, sep = "\n")
+cat("\n\n")
+
+# 5. Diamond Pattern (Bonus)
+cat("5. Diamond Pattern:\n")
+
+upper <- sapply(1:n, function(x) {
+  spaces <- paste(rep(" ", n - x), collapse = "")
+  stars  <- paste(rep("*", 2*x - 1), collapse = "")
+  paste0(spaces, stars)
+})
+
+lower <- sapply((n-1):1, function(x) {
+  spaces <- paste(rep(" ", n - x), collapse = "")
+  stars  <- paste(rep("*", 2*x - 1), collapse = "")
+  paste0(spaces, stars)
+})
+
+diamond <- c(upper, lower)
+cat(diamond, sep = "\n")
+
+cat("\n\n=== End of Patterns ===\n")
